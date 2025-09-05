@@ -1,0 +1,8 @@
+Feature,Primary Languages,Frameworks,Databases,Processing,ML/Analytics
+Broker API Integration,"Node.js, Python","Express.js, FastAPI","PostgreSQL, Redis","Kafka, REST APIs","Rate Limiting, Auth"
+Portfolio Analytics,"Python, TypeScript","FastAPI, React, Next.js","InfluxDB, PostgreSQL","Spark, Kafka Streams","pandas, NumPy, scikit-learn"
+Risk Detection,"Python, Go","FastAPI, Gin (Go)","InfluxDB, Redis","Flink, Real-time Streams","XGBoost, Anomaly Detection"
+Strategy Backtesting,"Python, Scala","FastAPI, Spark","InfluxDB, MongoDB","Spark, Distributed Computing","zipline, backtrader, QuantLib"
+Trade Journaling & Insights,"Python, Node.js","Express.js, FastAPI","PostgreSQL, MongoDB","ETL Pipeline, Kafka","NLP, Pattern Recognition"
+Hedging Suggestions,"Python, R","FastAPI, Quant Libraries","InfluxDB, PostgreSQL",Real-time Analytics,"Options Pricing, ML Models"
+Scenario Simulation,"Python, Scala","FastAPI, Spark","InfluxDB, Data Lake","Spark, Monte Carlo","Statistical Models, ML"

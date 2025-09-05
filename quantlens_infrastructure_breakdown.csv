@@ -1,0 +1,27 @@
+Layer,Component,Technology Stack,Primary Language,Deployment
+Presentation Layer,Web Application,"React.js, Next.js, TypeScript, TailwindCSS",TypeScript,"CDN, Load Balancer"
+Presentation Layer,Mobile Apps,"React Native, Flutter, Expo",TypeScript/Dart,App Store/Play Store
+Presentation Layer,Trading Dashboard,"TradingView, D3.js, Chart.js, WebGL",JavaScript,"CDN, Edge Computing"
+API Gateway Layer,API Gateway,"Kong, AWS API Gateway, Nginx",Go/Lua,"Load Balancer, Auto-scaling"
+API Gateway Layer,Authentication,"OAuth 2.0, JWT, Auth0, Keycloak",Java/Python,"Multi-AZ, HA"
+API Gateway Layer,Rate Limiting,"Redis, Kong Rate Limiter, AWS WAF",Lua/Python,"Distributed, Multi-region"
+Microservices Layer,Portfolio Service,"Node.js, Express.js, FastAPI, Docker",Node.js,Kubernetes Pods
+Microservices Layer,Risk Detection Service,"Python, FastAPI, Go, Microservices",Python/Go,Kubernetes Pods
+Microservices Layer,Backtesting Engine,"Python, Scala, Apache Spark, Celery",Python/Scala,Kubernetes Jobs
+Microservices Layer,Broker Integration,"Node.js, Python, REST APIs, WebSockets",Node.js/Python,Kubernetes Services
+Microservices Layer,Analytics Service,"Python, R, FastAPI, Jupyter, MLflow",Python/R,Kubernetes Pods
+Microservices Layer,Notification Service,"Node.js, Kafka, WebSockets, FCM",Node.js,Kubernetes Deployment
+Message Queue Layer,Apache Kafka,"Apache Kafka, Confluent Platform, Schema Registry",Java/Scala,Kafka Cluster
+Message Queue Layer,RabbitMQ,"RabbitMQ, Erlang, Management Plugin",Erlang,RabbitMQ Cluster
+Message Queue Layer,Redis Streams,"Redis Streams, Redis Cluster, Sentinel",C/Redis,Redis Cluster
+Data Processing Layer,Apache Spark,"Apache Spark, Scala, PySpark, DataFrames",Scala/Python,Spark Cluster
+Data Processing Layer,Apache Flink,"Apache Flink, Java, Scala, Stream Processing",Java/Scala,Flink Cluster
+Data Processing Layer,ML Pipeline,"MLflow, Kubeflow, TensorFlow, PyTorch",Python,K8s Jobs/CronJobs
+Data Storage Layer,Time-Series Database,"InfluxDB, TimescaleDB, QuestDB",Go/C,Database Cluster
+Data Storage Layer,SQL Database,"PostgreSQL, Amazon RDS, Connection Pooling",C/SQL,Database Cluster
+Data Storage Layer,NoSQL Database,"MongoDB, Amazon DocumentDB, GridFS",C++/JavaScript,Database Cluster
+Data Storage Layer,Cache Layer,"Redis, Amazon ElastiCache, Memcached",C/In-Memory,In-Memory Cluster
+Infrastructure Layer,Container Orchestration,"Kubernetes, Docker, Helm, Istio",Go/YAML,K8s Cluster
+Infrastructure Layer,Cloud Platform,"AWS, Azure, GCP, Multi-region deployment",Various,Multi-Cloud
+Infrastructure Layer,Monitoring Stack,"Prometheus, Grafana, ELK Stack, Jaeger",Go/PromQL,Monitoring Cluster
+Infrastructure Layer,CI/CD Pipeline,"Jenkins, GitLab CI/CD, ArgoCD, Terraform",YAML/Groovy,CI/CD Agents

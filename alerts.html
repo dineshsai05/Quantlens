@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuantLens - Alerts Dashboard</title>
+    <link rel="stylesheet" href="alerts.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="header-left">
+                        <div class="logo">
+                            <h1>QuantLens</h1>
+                            <span class="tagline">Intelligent Position Analytics</span>
+                        </div>
+                    </div>
+                    <div class="header-center">
+                        <div class="market-status">
+                            <div class="status-indicator"></div>
+                            <div class="status-text">Market Open</div>
+                            <div class="status-time">6:00 PM IST</div>
+                        </div>
+                    </div>
+                    <div class="header-right">
+                        <button class="btn btn--primary" id="ai-chat-btn">
+                        <span>💬</span> AI Chat
+                    </button>
+
+                    <script>
+                    document.getElementById("ai-chat-btn").addEventListener("click", function () {
+                        window.location.href = "aichat.html";
+                    });
+                    </script>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="navigation">
+            <div class="container">
+                <div class="nav-content">
+                    <ul class="nav-menu" id="navMenu">
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link" data-section="dashboard">
+                                <span class="nav-icon">📊</span>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="portfolio.html" class="nav-link" data-section="portfolio">
+                                <span class="nav-icon">💼</span>
+                                <span>Portfolio</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="backtest.html" class="nav-link" data-section="backtest">
+                                <span class="nav-icon">🔬</span>
+                                <span>Backtest & Scenario</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="alerts.html" class="nav-link active" data-section="alerts">
+                                <span class="nav-icon">🔔</span>
+                                <span>Alerts</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="settings.html" class="nav-link" data-section="settings">
+                                <span class="nav-icon">⚙️</span>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div class="page-title-section">
+                        <h1 class="page-title">Alerts Dashboard</h1>
+                        <p class="page-subtitle">Monitor and manage your trading alerts in real-time</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn--primary btn--sm" id="create-alert-btn">
+                            <span class="nav-icon">➕</span>
+                            Create Alert
+                        </button>
+                        <script>
+                        document.getElementById("create-alert-btn").addEventListener("click", function () {
+                            window.location.href = "aichat.html";
+                        });
+                        </script>
+                    </div>
+                </div>
+
+                <!-- Alert Summary Cards -->
+                <div class="alert-summary-grid">
+                    <div class="summary-card">
+                        <div class="summary-icon total">🔔</div>
+                        <div class="summary-content">
+                            <div class="summary-number" id="total-alerts">12</div>
+                            <div class="summary-label">Total Active</div>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon critical">🚨</div>
+                        <div class="summary-content">
+                            <div class="summary-number" id="critical-alerts">3</div>
+                            <div class="summary-label">Critical Alerts</div>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon today">📅</div>
+                        <div class="summary-content">
+                            <div class="summary-number" id="todays-alerts">28</div>
+                            <div class="summary-label">Today's Alerts</div>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon success">📈</div>
+                        <div class="summary-content">
+                            <div class="summary-number" id="success-rate">87.5%</div>
+                            <div class="summary-label">Success Rate</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alert Categories and Content -->
+                <div class="alerts-main-section">
+                    <!-- Alert Categories Tabs -->
+                    <div class="alert-tabs">
+                        <button class="tab-button active" data-category="all">All Alerts</button>
+                        <button class="tab-button" data-category="price">Price Alerts</button>
+                        <button class="tab-button" data-category="indicator">Indicator Alerts</button>
+                        <button class="tab-button" data-category="portfolio">Portfolio Alerts</button>
+                    </div>
+
+                    <div class="alerts-content-grid">
+                        <!-- Active Alerts List -->
+                        <div class="alerts-panel">
+                            <div class="panel-header">
+                                <h2>Active Alerts</h2>
+                                <div class="panel-controls">
+                                    <button class="btn btn--outline btn--sm" id="refresh-alerts">
+                                        <span class="nav-icon">🔄</span>
+                                        Refresh
+                                    </button>
+                                    <div class="live-status">
+                                        <span class="live-dot"></span>
+                                        <span>Live</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="alerts-list" id="alerts-list">
+                                <!-- Alerts will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- Alert Management Panel -->
+                        <div class="management-panel">
+                            <!-- Quick Alert Creation -->
+                            <div class="card">
+                                <div class="card__header">
+                                    <h3>Quick Alert</h3>
+                                </div>
+                                <div class="card__body">
+                                    <div class="quick-alert-form">
+                                        <div class="form-group">
+                                            <label class="form-label">Stock Symbol</label>
+                                            <select class="form-control" id="quick-symbol">
+                                                <option value="">Select Symbol</option>
+                                                <option value="TCS">TCS</option>
+                                                <option value="RELIANCE">RELIANCE</option>
+                                                <option value="HDFCBANK">HDFCBANK</option>
+                                                <option value="INFY">INFY</option>
+                                                <option value="NIFTY">NIFTY</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Alert Type</label>
+                                            <select class="form-control" id="quick-type">
+                                                <option value="price">Price Alert</option>
+                                                <option value="indicator">Indicator Alert</option>
+                                                <option value="volume">Volume Alert</option>
+                                            </select>
+                                        </div>
+                                        <button class="btn btn--primary btn--full-width" id="create-quick-alert">
+                                            Create Alert
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Alert Templates -->
+                            <div class="card">
+                                <div class="card__header">
+                                    <h3>Alert Templates</h3>
+                                </div>
+                                <div class="card__body">
+                                    <div class="templates-list" id="templates-list">
+                                        <!-- Templates will be populated by JavaScript -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Notification Settings -->
+                            <div class="card">
+                                <div class="card__header">
+                                    <h3>Notifications</h3>
+                                </div>
+                                <div class="card__body">
+                                    <div class="notification-settings">
+                                        <div class="setting-item">
+                                            <label class="setting-label">
+                                                <input type="checkbox" id="sound-enabled" checked>
+                                                <span class="setting-text">Sound Notifications</span>
+                                            </label>
+                                        </div>
+                                        <div class="setting-item">
+                                            <label class="setting-label">
+                                                <input type="checkbox" id="email-enabled" checked>
+                                                <span class="setting-text">Email Notifications</span>
+                                            </label>
+                                        </div>
+                                        <div class="setting-item">
+                                            <label class="setting-label">
+                                                <input type="checkbox" id="push-enabled" checked>
+                                                <span class="setting-text">Push Notifications</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alert History Section -->
+                <div class="history-section">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Alert History</h3>
+                            <div class="history-controls">
+                                <select class="form-control" id="history-filter">
+                                    <option value="all">All Time</option>
+                                    <option value="today">Today</option>
+                                    <option value="week">This Week</option>
+                                    <option value="month">This Month</option>
+                                </select>
+                                <button class="btn btn--outline btn--sm" id="export-history">
+                                    Export
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card__body">
+                            <div class="history-list" id="history-list">
+                                <!-- History will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="alerts.js"></script>
+</body>
+</html>

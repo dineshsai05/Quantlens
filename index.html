@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuantLens - Financial Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo">
+                        <h1>QuantLens</h1>
+                        <span class="tagline">Intelligent Position Analytics</span>
+                    </div>
+                </div>
+                <div class="header-center">
+                    <div class="market-status">
+                        <div class="status-indicator"></div>
+                        <span class="status-text">Market Open</span>
+                        <span class="status-time">09:15 - 15:30 IST</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn--primary" id="ai-chat-btn">
+                        <span>💬</span> AI Chat
+                    </button>
+
+                    <script>
+                    document.getElementById("ai-chat-btn").addEventListener("click", function () {
+                        window.location.href = "aichat.html";
+                    });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="navigation">
+        <div class="container">
+            <div class="nav-content">
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link active" data-section="dashboard">
+                            <span class="nav-icon">📊</span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="portfolio.html" class="nav-link" data-section="portfolio">
+                            <span class="nav-icon">💼</span>
+                            <span>Portfolio</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="backtest.html" class="nav-link" data-section="backtest">
+                            <span class="nav-icon">🔬</span>
+                            <span>Backtest & Scenario</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="alerts.html" class="nav-link" data-section="alerts">
+                            <span class="nav-icon">🔔</span>
+                            <span>Alerts</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="settings.html" class="nav-link" data-section="settings">
+                            <span class="nav-icon">⚙️</span>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+        <!-- Main Dashboard Layout -->
+        <main class="dashboard-main">
+            <!-- Left Side: Position Intelligence Matrix -->
+            <section class="intelligence-matrix">
+                <div class="matrix-header">
+                    <div class="matrix-title">
+                        <h2>Position Intelligence Matrix</h2>
+                        <p>Real-time indicator analysis across positions</p>
+                    </div>
+                    <div class="matrix-controls">
+                        <button class="btn btn--outline btn--sm" id="add-common-indicator" >
+                            + Add Common Indicator to All
+                        </button>
+                        <script>
+                        document.getElementById("add-common-indicator").addEventListener("click", function () {
+                            window.location.href = "aichat.html";
+                        });
+                        </script>
+                        <button class="btn btn--secondary btn--sm" id="refresh-indicators">
+                            ⟳ Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Position Rows -->
+                <div class="positions-container" id="positions-container">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Right Side: Portfolio Command Center -->
+            <section class="portfolio-center">
+                <div class="center-header">
+                    <h2>Portfolio Command Center</h2>
+                    <p>Strategic insights and performance analytics</p>
+                </div>
+
+                <!-- Portfolio Overview Card -->
+                <div class="portfolio-overview">
+                    <div class="overview-header">
+                        <h3>Portfolio Valuation</h3>
+                        <div class="portfolio-value">₹28,47,651</div>
+                    </div>
+                    <div class="overview-metrics">
+                        <div class="metric-item positive">
+                            <div class="metric-label">Today's P&L</div>
+                            <div class="metric-value">+₹28,477 (+1.01%)</div>
+                        </div>
+                        <div class="metric-item positive">
+                            <div class="metric-label">Total Returns</div>
+                            <div class="metric-value">+₹3,47,651 (+13.91%)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strategic Asset Allocation -->
+                <div class="card">
+                    <div class="card__header">
+                        <h4>Strategic Asset Allocation</h4>
+                    </div>
+                    <div class="card__body">
+                        <div class="chart-container" style="position: relative; height: 200px;">
+                            <canvas id="allocation-chart"></canvas>
+                        </div>
+                        <div class="allocation-details" id="allocation-details">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Analytics -->
+                <div class="card">
+                    <div class="card__header">
+                        <h4>Performance Analytics</h4>
+                    </div>
+                    <div class="card__body">
+                        <div class="chart-container" style="position: relative; height: 180px;">
+                            <canvas id="performance-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Risk Management Metrics -->
+                <div class="card">
+                    <div class="card__header">
+                        <h4>Risk Management Metrics</h4>
+                    </div>
+                    <div class="card__body">
+                        <div class="risk-metrics-grid" id="risk-metrics">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alpha Generation Insights -->
+                <div class="card">
+                    <div class="card__header">
+                        <h4>Alpha Generation Insights</h4>
+                    </div>
+                    <div class="card__body">
+                        <div class="alpha-insights" id="alpha-insights">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- AI Indicator Modal -->
+        <div class="modal hidden" id="indicator-modal">
+            <div class="modal-overlay" id="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>AI Strategy Analyzer</h3>
+                    <button class="modal-close" id="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="ai-agent-interface">
+                        <div class="agent-avatar">🤖</div>
+                        <div class="agent-message">
+                            <p>I'll help you add custom indicators for <strong id="modal-stock-name">STOCK</strong>. Describe your trading strategy or the indicators you want to monitor in plain English.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="strategy-input">
+                        <label class="form-label">Describe your strategy:</label>
+                        <textarea 
+                            class="form-control" 
+                            id="strategy-description" 
+                            rows="4" 
+                            placeholder="Example: I want to monitor RSI below 30 with volume spike for oversold bounce signals, also track MACD crossover with EMA confirmation..."
+                        ></textarea>
+                    </div>
+
+                    <div class="detected-indicators" id="detected-indicators">
+                        <h4>Detected Indicators:</h4>
+                        <div class="indicators-list" id="indicators-list">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="common-indicators">
+                        <h4>Or choose from common indicators:</h4>
+                        <div class="common-grid" id="common-indicators-grid">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn--outline" id="modal-cancel">Cancel</button>
+                    <button class="btn btn--primary" id="modal-confirm">Add Indicators</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuantLens - Settings</title>
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo">
+                        <h1>QuantLens</h1>
+                        <span class="tagline">Intelligent Position Analytics</span>
+                    </div>
+                </div>
+                <div class="header-center">
+                    <div class="market-status">
+                        <div class="status-indicator"></div>
+                        <span class="status-text">Market Open</span>
+                        <span class="status-time">09:15 - 15:30 IST</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn--primary" id="ai-chat-btn">
+                        <span>💬</span> AI Chat
+                    </button>
+
+                    <script>
+                    document.getElementById("ai-chat-btn").addEventListener("click", function () {
+                        window.location.href = "aichat.html";
+                    });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </header>
+
+        <!-- Navigation Bar -->
+        <nav class="navigation">
+        <div class="container">
+            <div class="nav-content">
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link" data-section="dashboard">
+                            <span class="nav-icon">📊</span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="portfolio.html" class="nav-link" data-section="portfolio">
+                            <span class="nav-icon">💼</span>
+                            <span>Portfolio</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="backtest.html" class="nav-link" data-section="backtest">
+                            <span class="nav-icon">🔬</span>
+                            <span>Backtest & Scenario</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="alerts.html" class="nav-link" data-section="alerts">
+                            <span class="nav-icon">🔔</span>
+                            <span>Alerts</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="settings.html" class="nav-link active" data-section="settings">
+                            <span class="nav-icon">⚙️</span>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+        <!-- Settings Content -->
+        <div class="settings-layout">
+            <div class="settings-sidebar">
+                <div class="settings-search">
+                    <input type="text" class="form-control" placeholder="Search settings..." id="settings-search">
+                </div>
+                <div class="settings-nav">
+                    <button class="settings-nav-item active" data-section="brokers">
+                        <span class="settings-nav-icon">🔗</span>
+                        Connected Brokers
+                    </button>
+                    <button class="settings-nav-item" data-section="indicators">
+                        <span class="settings-nav-icon">📈</span>
+                        Indicator Settings
+                    </button>
+                    <!-- <button class="settings-nav-item" data-section="trading">
+                        <span class="settings-nav-icon">⚡</span>
+                        Trading Settings
+                    </button> -->
+                    <button class="settings-nav-item" data-section="notifications">
+                        <span class="settings-nav-icon">🔔</span>
+                        Notifications
+                    </button>
+                    <button class="settings-nav-item" data-section="data">
+                        <span class="settings-nav-icon">💾</span>
+                        Data & Sources
+                    </button>
+                    <button class="settings-nav-item" data-section="portfolio">
+                        <span class="settings-nav-icon">💼</span>
+                        Portfolio Settings
+                    </button>
+                    <button class="settings-nav-item" data-section="account">
+                        <span class="settings-nav-icon">👤</span>
+                        Account & Subscription
+                    </button>
+                    <button class="settings-nav-item" data-section="system">
+                        <span class="settings-nav-icon">🔧</span>
+                        System Preferences
+                    </button>
+                </div>
+            </div>
+
+            <div class="settings-content">
+                <!-- Connected Brokers Section -->
+                <div class="settings-section active" id="brokers-section">
+                    <div class="section-header">
+                        <h2>Connected Brokers</h2>
+                        <p>Manage your broker connections and API integrations</p>
+                    </div>
+                    <div class="brokers-grid" id="brokers-grid">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Indicator Settings Section -->
+                <div class="settings-section" id="indicators-section">
+                    <div class="section-header">
+                        <h2>Indicator Settings</h2>
+                        <p>Configure default indicators and create custom presets</p>
+                    </div>
+                    
+                    <div class="indicator-presets">
+                        <h3>Indicator Presets</h3>
+                        <div class="presets-grid" id="presets-grid">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="custom-indicators">
+                        <h3>Custom Indicators</h3>
+                        <div class="custom-indicators-list" id="custom-indicators-list">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trading Settings Section -->
+                <div class="settings-section" id="trading-section">
+                    <div class="section-header">
+                        <h2>Trading Settings</h2>
+                        <p>Configure default trading parameters and risk management</p>
+                    </div>
+                    <div class="settings-form" id="trading-form">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Notifications Section -->
+                <div class="settings-section" id="notifications-section">
+                    <div class="section-header">
+                        <h2>Notification Preferences</h2>
+                        <p>Manage how you receive alerts and notifications</p>
+                    </div>
+                    <div class="notification-settings" id="notification-settings">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Data & Sources Section -->
+                <div class="settings-section" id="data-section">
+                    <div class="section-header">
+                        <h2>Data & Sources</h2>
+                        <p>Configure data providers and refresh settings</p>
+                    </div>
+                    <div class="data-settings" id="data-settings">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Portfolio Settings Section -->
+                <div class="settings-section" id="portfolio-section">
+                    <div class="section-header">
+                        <h2>Portfolio Settings</h2>
+                        <p>Customize portfolio display and calculation methods</p>
+                    </div>
+                    <div class="portfolio-settings" id="portfolio-settings">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Account & Subscription Section -->
+                <div class="settings-section" id="account-section">
+                    <div class="section-header">
+                        <h2>Account & Subscription</h2>
+                        <p>Manage your account details and subscription plan</p>
+                    </div>
+                    <div class="account-info" id="account-info">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- System Preferences Section -->
+                <div class="settings-section" id="system-section">
+                    <div class="section-header">
+                        <h2>System Preferences</h2>
+                        <p>Configure application behavior and performance</p>
+                    </div>
+                    <div class="system-settings" id="system-settings">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Broker Connection Modal -->
+        <div class="modal hidden" id="broker-modal">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="broker-modal-title">Configure Broker</h3>
+                    <button class="modal-close" id="broker-modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="broker-form">
+                        <div class="form-group">
+                            <label class="form-label">API Key</label>
+                            <input type="text" class="form-control" id="broker-api-key" placeholder="Enter your API key">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Connection Type</label>
+                            <select class="form-control" id="broker-connection-type">
+                                <option value="live">Live Trading</option>
+                                <option value="paper">Paper Trading</option>
+                                <option value="data">Data Only</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Permissions</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" value="trading"> Trading</label>
+                                <label><input type="checkbox" value="portfolio"> Portfolio</label>
+                                <label><input type="checkbox" value="historical_data"> Historical Data</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn--secondary" id="broker-test-connection">Test Connection</button>
+                    <button class="btn btn--primary" id="broker-save">Save Configuration</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <div class="success-message hidden" id="success-message">
+            <span class="success-icon">✅</span>
+            <span class="success-text">Settings saved successfully!</span>
+        </div>
+    </div>
+
+    <script src="settings.js"></script>
+</body>
+</html>

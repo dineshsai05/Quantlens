@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuantLens AI Strategy Assistant</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <div class="chat-app">
+        <!-- Header -->
+        <header class="chat-header">
+            <div class="header-content">
+                <div class="ai-avatar">🤖</div>
+                <div class="header-info">
+                    <h1>QuantLens AI Assistant</h1>
+                    <div class="status-indicator">
+                        <span class="status-dot online"></span>
+                        <span class="status-text">Online</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn--outline btn--sm" id="clear-chat">Clear Chat</button>
+                    <button class="btn btn--outline btn--sm" id="export-chat">Export</button>
+                </div>
+            </div>
+        </header>
+        <!-- Navigation Bar -->
+    <nav class="navigation">
+        <div class="container">
+            <div class="nav-content">
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link active" data-section="dashboard">
+                            <span class="nav-icon">📊</span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="portfolio.html" class="nav-link" data-section="portfolio">
+                            <span class="nav-icon">💼</span>
+                            <span>Portfolio</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="backtest.html" class="nav-link" data-section="backtest">
+                            <span class="nav-icon">🔬</span>
+                            <span>Backtest & Scenario</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="alerts.html" class="nav-link" data-section="alerts">
+                            <span class="nav-icon">🔔</span>
+                            <span>Alerts</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="settings.html" class="nav-link" data-section="settings">
+                            <span class="nav-icon">⚙️</span>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+        <!-- Chat Messages Container -->
+        <main class="chat-container" id="chat-container">
+            <div class="messages-wrapper">
+                <div class="welcome-message">
+                    <div class="welcome-content">
+                        <div class="ai-avatar">🤖</div>
+                        <div class="welcome-text">
+                            <h3>Welcome to QuantLens AI Strategy Assistant</h3>
+                            <p>I'll help you convert your trading strategies into automated alerts. Just describe how you like to trade in your own words!</p>
+                        </div>
+                    </div>
+                    <div class="strategy-examples">
+                        <h4>Try these strategy examples:</h4>
+                        <div class="example-buttons">
+                            <button class="example-btn" data-example="momentum">Momentum Trading</button>
+                            <button class="example-btn" data-example="mean-reversion">Mean Reversion</button>
+                            <button class="example-btn" data-example="rsi">RSI Strategy</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="messages-list" id="messages-list">
+                    <!-- Messages will be populated here -->
+                </div>
+
+                <!-- Typing Indicator -->
+                <div class="typing-indicator hidden" id="typing-indicator">
+                    <div class="message ai-message">
+                        <div class="message-avatar">
+                            <div class="ai-avatar">🤖</div>
+                        </div>
+                        <div class="message-content">
+                            <div class="typing-animation">
+                                <span class="typing-dot"></span>
+                                <span class="typing-dot"></span>
+                                <span class="typing-dot"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Quick Replies -->
+        <div class="quick-replies hidden" id="quick-replies">
+            <div class="quick-replies-container">
+                <!-- Quick reply buttons will be populated here -->
+            </div>
+        </div>
+
+        <!-- Chat Input -->
+        <div class="chat-input-section">
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <textarea class="chat-input" id="chat-input" placeholder="Describe your trading strategy..." rows="1"></textarea>
+                    <button class="send-btn" id="send-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22,2 15,22 11,13 2,9"></polygon>
+                        </svg>
+                    </button>
+                </div>
+                <div class="input-hint">Press Enter to send, Shift+Enter for new line</div>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div class="modal hidden" id="success-modal">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🎉 Alerts Created Successfully!</h2>
+                    <button class="modal-close" id="success-modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="success-summary">
+                        <h3>Your Strategy Alert Setup</h3>
+                        <div class="alert-summary">
+                            <div class="summary-item">
+                                <span class="summary-label">Entry Conditions:</span>
+                                <span class="summary-value">2 indicators monitoring</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Exit Conditions:</span>
+                                <span class="summary-value">2 indicators monitoring</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Notifications:</span>
+                                <span class="summary-value">Email + Mobile Push</span>
+                            </div>
+                        </div>
+                        <div class="next-actions">
+                            <button class="btn btn--primary" id="add-symbols">Add Symbols to Watchlist</button>
+                            <button class="btn btn--secondary" id="new-strategy">Create New Strategy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app1.js"></script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuantLens - Trading Analytics Platform</title>
+    <link rel="stylesheet" href="portfolio.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo">
+                        <h1>QuantLens</h1>
+                        <span class="tagline">Intelligent Position Analytics</span>
+                    </div>
+                </div>
+                <div class="header-center">
+                    <div class="market-status">
+                        <div class="status-indicator"></div>
+                        <span class="status-text">Market Open</span>
+                        <span class="status-time">09:15 - 15:30 IST</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn--primary" id="ai-chat-btn">
+                        <span>💬</span> AI Chat
+                    </button>
+
+                    <script>
+                    document.getElementById("ai-chat-btn").addEventListener("click", function () {
+                        window.location.href = "aichat.html";
+                    });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="navigation">
+        <div class="container">
+            <div class="nav-content">
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link" data-section="dashboard">
+                            <span class="nav-icon">📊</span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="portfolio.html" class="nav-link active" data-section="portfolio">
+                            <span class="nav-icon">💼</span>
+                            <span>Portfolio</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="backtest.html" class="nav-link" data-section="backtest">
+                            <span class="nav-icon">🔬</span>
+                            <span>Backtest & Scenario</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="alerts.html" class="nav-link" data-section="alerts">
+                            <span class="nav-icon">🔔</span>
+                            <span>Alerts</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="settings.html" class="nav-link" data-section="settings">
+                            <span class="nav-icon">⚙️</span>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Portfolio Analytics Module (Default) -->
+            <div class="module active" id="portfolio-module">
+                <div class="module-header">
+                    <h2>Portfolio Analytics</h2>
+                    <div class="header-actions">
+                        <button class="btn btn--outline btn--sm" id="refresh-portfolio">Refresh</button>
+                        <button class="btn btn--primary btn--sm">Export</button>
+                    </div>
+                </div>
+
+                <!-- Portfolio Summary -->
+                <div class="portfolio-summary">
+                    <div class="summary-card">
+                        <div class="summary-label">Total Value</div>
+                        <div class="summary-value">$125,750.50</div>
+                        <div class="summary-change positive">+$2,850.25 (+2.32%)</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Total Return</div>
+                        <div class="summary-value">$15,750.50</div>
+                        <div class="summary-change positive">+14.31%</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Cash Balance</div>
+                        <div class="summary-value">$15,250.00</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Buying Power</div>
+                        <div class="summary-value">$45,500.00</div>
+                    </div>
+                </div>
+
+                <div class="portfolio-content">
+                    <!-- Asset Allocation Chart -->
+                    <div class="chart-section">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Asset Allocation</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="allocation-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Performance Chart -->
+                    <div class="chart-section">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Portfolio Performance</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="performance-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Holdings Table -->
+                    <div class="holdings-section">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Current Holdings</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="table-responsive">
+                                    <table class="holdings-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Symbol</th>
+                                                <th>Quantity</th>
+                                                <th>Avg Cost</th>
+                                                <th>Current Price</th>
+                                                <th>Market Value</th>
+                                                <th>P&L</th>
+                                                <th>Sector</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="holdings-tbody">
+                                            <!-- Populated by JavaScript -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Performance Metrics -->
+                    <div class="metrics-section">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Performance Metrics</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="metrics-grid" id="metrics-grid">
+                                    <!-- Populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-Time Trading Module -->
+            <div class="module" id="trading-module">
+                <div class="module-header">
+                    <h2>Real-Time Trading</h2>
+                    <div class="trading-status">
+                        <span class="status-indicator active"></span>
+                        <span>Market Open</span>
+                    </div>
+                </div>
+
+                <div class="trading-content">
+                    <!-- Market Data Feed -->
+                    <div class="market-feed">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Live Market Data</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="market-grid" id="market-grid">
+                                    <!-- Populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Trade Interface -->
+                    <div class="quick-trade">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Quick Trade</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="trade-form">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Symbol</label>
+                                            <input type="text" class="form-control" id="trade-symbol" placeholder="AAPL">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Quantity</label>
+                                            <input type="number" class="form-control" id="trade-quantity" placeholder="100">
+                                        </div>
+                                    </div>
+                                    <div class="trade-buttons">
+                                        <button class="btn btn--primary trade-btn buy-btn">BUY</button>
+                                        <button class="btn btn--outline trade-btn sell-btn">SELL</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Trades -->
+                    <div class="recent-trades">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Recent Trades</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="trades-list" id="trades-list">
+                                    <!-- Populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Risk Detection Module -->
+            <div class="module" id="risk-module">
+                <div class="module-header">
+                    <h2>Risk Detection Center</h2>
+                    <div class="risk-score">
+                        <span class="risk-label">Risk Score:</span>
+                        <span class="risk-value" id="risk-score-value">68</span>
+                    </div>
+                </div>
+
+                <div class="risk-content">
+                    <!-- Risk Meter -->
+                    <div class="risk-meter">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Portfolio Risk Assessment</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="chart-container" style="position: relative; height: 250px;">
+                                    <canvas id="risk-gauge"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Active Alerts -->
+                    <div class="risk-alerts">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Active Risk Alerts</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="alerts-list" id="alerts-list">
+                                    <!-- Populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Risk Breakdown -->
+                    <div class="risk-breakdown">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Risk Exposure by Sector</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="risk-exposure-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backtesting Module -->
+            <div class="module" id="backtest-module">
+                <div class="module-header">
+                    <h2>Strategy Backtesting</h2>
+                </div>
+
+                <div class="backtest-content">
+                    <!-- Strategy Setup -->
+                    <div class="strategy-setup">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Strategy Configuration</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Strategy</label>
+                                        <select class="form-control" id="strategy-select">
+                                            <!-- Populated by JavaScript -->
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Date Range</label>
+                                        <input type="date" class="form-control" id="backtest-start" value="2024-01-01">
+                                        <input type="date" class="form-control" id="backtest-end" value="2025-09-01">
+                                    </div>
+                                </div>
+                                <div class="parameters-section" id="parameters-section">
+                                    <!-- Dynamic parameters based on selected strategy -->
+                                </div>
+                                <button class="btn btn--primary" id="run-backtest">Run Backtest</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Backtest Results -->
+                    <div class="backtest-results" id="backtest-results">
+                        <!-- Populated after running backtest -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trade Journal Module -->
+            <div class="module" id="journal-module">
+                <div class="module-header">
+                    <h2>Trade Journal & Insights</h2>
+                </div>
+
+                <div class="journal-content">
+                    <!-- Trade History -->
+                    <div class="trade-history">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Trade History</h3>
+                                <div class="header-actions">
+                                    <input type="text" class="form-control" placeholder="Search trades..." id="trade-search">
+                                </div>
+                            </div>
+                            <div class="card__body">
+                                <div class="table-responsive">
+                                    <table class="trades-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Symbol</th>
+                                                <th>Action</th>
+                                                <th>Quantity</th>
+                                                <th>Price</th>
+                                                <th>P&L</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="journal-tbody">
+                                            <!-- Populated by JavaScript -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Insights -->
+                    <div class="ai-insights">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>AI-Generated Insights</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="insights-list" id="insights-list">
+                                    <!-- Populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hedging Module -->
+            <div class="module" id="hedging-module">
+                <div class="module-header">
+                    <h2>Hedging Suggestions</h2>
+                </div>
+
+                <div class="hedging-content">
+                    <div class="hedging-suggestions">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Recommended Hedging Strategies</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="suggestions-list" id="hedging-suggestions-list">
+                                    <!-- Populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scenario Simulation Module -->
+            <div class="module" id="scenarios-module">
+                <div class="module-header">
+                    <h2>Scenario Simulation</h2>
+                </div>
+
+                <div class="scenarios-content">
+                    <div class="scenario-selector">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Historical Scenarios</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="scenarios-grid" id="scenarios-grid">
+                                    <!-- Populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simulation Results -->
+                    <div class="simulation-results" id="simulation-results">
+                        <!-- Populated after running simulation -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay hidden" id="loading-overlay">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Processing...</div>
+        </div>
+    </div>
+
+    <script src="portfolio.js"></script>
+</body>
+</html>

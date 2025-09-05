@@ -1,0 +1,4 @@
+Environment,Cloud Provider,Compute,Database,Storage,Monitoring,Security,Scaling
+Development,AWS/Local,Docker Compose,Local PostgreSQL/Redis,Local Storage,Local Logs,Basic Auth,Manual
+Staging,AWS,EKS,RDS/ElastiCache,S3,CloudWatch,AWS IAM,Auto-scaling
+Production,AWS Multi-Region,EKS Multi-AZ,RDS Multi-AZ/Global,S3 Cross-Region,Full Observability Stack,Full Security Suite,Multi-region Auto-scaling
